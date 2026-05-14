@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+
+  
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width,initial-scale=1" />
+ <title>Origem da Vida — Experiência Interativa</title>
+ <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+ <div class="topbar">
+ <div class="container" style="display:flex; align-items:center;
+justify-content:space-between; gap:16px;">
+ <div class="brand">
+ <div class="badge"><span class="dot"></span> Origens</div>
+ <div class="small">experiência interativa (PC)</div>
+ </div>
+ <nav class="nav">
+ <a href="./terra.html">Terra Primitiva (1ª pessoa)</a>
+ <a href="./miller.html">Miller-Urey</a>
+ <a href="./hipoteses.html">Hipóteses</a>
+ </nav>
+ </div>
+ </div>
+ <div class="container">
+ <section class="hero">
+ <div class="card">
+ <h1 class="h1">A origem da vida como você nunca viu</h1>
+ <p class="p">
+ Você não vai “ler um resumo”. Você vai <b>explorar</b> um mundo primitivo,
+<b>montar</b> um experimento e <b>comparar</b> hipóteses
+ como um cientista.
+ </p>
+ <div class="btnrow">
+ <a class="btn primary" href="./terra.html">Entrar na Terra Primitiva</a>
+ <a class="btn" href="./miller.html">Rodar Miller-Urey</a>
+ <a class="btn" href="./hipoteses.html">Ver hipóteses</a>
+ </div>
+ <div class="kbd">
+ <span>WASD: mover</span><span>Mouse: olhar</span><span>Espaço:
+subir</span><span>Shift: descer</span><span>Esc: soltar mouse</span>
+ </div>
+ <p class="small" style="margin-top:12px">
+ Dica: faça a apresentação em tela cheia (F11) e aumente o volume.
+ </p>
+ </div>
+ <div class="card canvasWrap" style="min-height:320px">
+ <div class="helper"><b>Missão</b>: escolha um portal e descubra qual
+hipótese explica melhor cada “peça” da vida.</div>
+ <canvas id="sky"></canvas>
+ </div>
+ </section>
+ <section class="section">
+ <h2 class="sectionTitle">Portais (capítulos)</h2>
+ <div class="grid">
+ <a class="card module" href="./terra.html">
+ <div class="pill">Exploração 3D • 1ª pessoa</div>
+ <h3>Terra Primitiva</h3>
+ <p>Entre num cenário com relâmpagos, neblina e “pontos de evidência”.</p>
+ </a>
+ <a class="card module" href="./miller.html">
+ <div class="pill">Simulação • laboratório</div>
+ <h3>Miller-Urey</h3>
+ <p>Monte o aparato, ajuste gases/energia e observe o “caldo orgânico”
+aparecer.</p>
+ </a>
+ <a class="card module" href="./hipoteses.html">
+ <div class="pill">Comparação • evidências</div>
+ <h3>Hipóteses</h3>
+ <p>Heterotrófica, autotrófica, RNA world, panspermia — com pontos fortes e
+limites.</p>
+ </a>
+ </div>
+ </section>
+ <div class="footer">
+ Feito para apresentação no PC via Live Server. Você pode adicionar
+imagens/sons em `assets/`.
+ </div>
+ </div>
+ <div id="toast" class="toast"></div>
+ <script type="module">
+ import { clamp } from "./assets/js/main.js";
+ const c = document.getElementById("sky");
+ const ctx = c.getContext("2d");
+ const DPR = Math.max(1, Math.min(2, window.devicePixelRatio || 1));
+ let W=0,H=0, t=0;
+ const bolts = [];
+ const stars = Array.from({length: 180}, () => ({x:Math.random(), y:Math.random(),
+r:Math.random()*1.4+0.2, a:Math.random()*0.7+0.2}));
+ function resize(){
+ const rect = c.getBoundingClientRect();
+ W = Math.floor(rect.width * DPR);
+ H = Math.floor(rect.height * DPR);
+ c.width=W; c.height=H;
+ }
+ window.addEventListener("resize", resize);
+ resize();
+ function lightning(){
+ const x = Math.random()*W*0.9 + W*0.05;
+ const y0 = Math.random()*H*0.2;
+ let y = y0;
+ let points = [{x, y}];
+ while(y < H*0.9){
+ y += Math.random()*18 + 12;
+ const dx = (Math.random()-0.5)*60;
+ points.push({x: clamp(points[points.length-1].x + dx, W*0.05, W*0.95), y});
+ }
+ bolts.push({points, life: 1});
+ }
+ function draw(){
+ t += 0.016;
+ // bg
+ ctx.clearRect(0,0,W,H);
+ const g = ctx.createLinearGradient(0,0,0,H);
+ g.addColorStop(0, "rgba(10,14,30,1)");
+ g.addColorStop(1, "rgba(6,8,18,1)");
+ ctx.fillStyle=g;
+ ctx.fillRect(0,0,W,H);
+ // stars
+ for(const s of stars){
+ const tw = 0.5 + 0.5*Math.sin(t*1.2 + s.x*10);
+ ctx.fillStyle = `rgba(180,190,255,${(s.a*tw).toFixed(3)})`;
+ ctx.beginPath();
+ ctx.arc(s.x*W, s.y*H, s.r*DPR, 0, Math.PI*2);
+ ctx.fill();
+ }
+ // fog
+ for(let i=0;i<3;i++){
+ const yy = H*(0.55 + i*0.12);
+ const gg = ctx.createRadialGradient(W*0.5, yy, 0, W*0.5, yy, W*0.9);
+ gg.addColorStop(0, `rgba(124,247,255,${0.04-i*0.01})`);
+ gg.addColorStop(1, "rgba(0,0,0,0)");
+ ctx.fillStyle=gg;
+ ctx.fillRect(0,0,W,H);
+ }
+ // occasional lightning
+ if(Math.random() < 0.015) lightning();
+ // bolts
+ for(const b of bolts){
+ b.life -= 0.06;
+ const alpha = Math.max(0,b.life);
+ if(alpha<=0) continue;
+ // flash
+ ctx.fillStyle = `rgba(255,255,255,${0.12*alpha})`;
+ ctx.fillRect(0,0,W,H);
+ ctx.lineWidth = 2.2*DPR;
+ ctx.strokeStyle = `rgba(124,247,255,${0.85*alpha})`;
+ ctx.beginPath();
+ b.points.forEach((p,idx) => idx? ctx.lineTo(p.x,p.y): ctx.moveTo(p.x,p.y));
+ ctx.stroke();
+ ctx.lineWidth = 5.5*DPR;
+ ctx.strokeStyle = `rgba(179,140,255,${0.25*alpha})`;
+ ctx.beginPath();
+ b.points.forEach((p,idx) => idx? ctx.lineTo(p.x,p.y): ctx.moveTo(p.x,p.y));
+ ctx.stroke();
+ }
+ while(bolts.length && bolts[0].life<=0) bolts.shift();
+ requestAnimationFrame(draw);
+ }
+ draw();
+ </script>
+<script type="module" src="index.js"></script>
+</body>
+</html>

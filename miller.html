@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width,initial-scale=1" />
+ <title>Miller-Urey — Simulador</title>
+ <link rel="stylesheet" href="./style.css" />
+<body>
+ <div class="topbar">
+ <div class="container" style="display:flex; align-items:center;
+justify-content:space-between; gap:16px;">
+ <div class="brand">
+ <div class="badge"><span class="dot"></span> Miller-Urey</div>
+ <div class="small">simulador (v1)</div>
+ </div>
+ <nav class="nav">
+ <a href="./index.html">Hub</a>
+ <a href="./terra.html">Terra 3D</a>
+ <a href="./hipoteses.html">Hipóteses</a>
+ </nav>
+ </div>
+ </div>
+ <div class="container">
+ <section class="section">
+ <h2 class="sectionTitle">Bancada</h2>
+ <div class="twoCol">
+ <div class="card canvasWrap" style="height:520px">
+ <div class="helper">
+ <b>Como usar</b>: Ajuste os controles e clique em <b>Iniciar</b>. Observe
+o ciclo: calor → vapor → faísca → condensação → coleta.
+ </div>
+ <canvas id="miller"></canvas>
+ </div>
+ <div class="panel">
+ <div class="meter">
+ <span><strong>Status</strong>: <span id="status">pronto</span></span>
+ </div>
+ <label>Composição dos gases (modelo clássico)</label>
+ <select id="mix">
+ <option value="classic">CH₄ + NH₃ + H₂ + H₂O (clássico)</option>
+ <option value="lessReducing">Menos redutor (CO₂ + N₂ + H₂O)</option>
+ <option value="custom">Personalizado (manual abaixo)</option>
+ </select>
+ <div id="customBox" style="display:none">
+ <label>CH₄ (%)</label>
+ <input id="ch4" type="range" min="0" max="80" value="35">
+ <label>NH₃ (%)</label>
+ <input id="nh3" type="range" min="0" max="80" value="25">
+ <label>H₂ (%)</label>
+ <input id="h2" type="range" min="0" max="80" value="25">
+ <label>CO₂/N₂ (%) (aprox.)</label>
+ <input id="co2n2" type="range" min="0" max="80" value="15">
+ <div class="small">Obs: é uma simplificação didática para gerar “resultados”
+visuais e comparações.</div>
+ </div>
+ <label>Temperatura (fonte de calor)</label>
+ <input id="heat" type="range" min="40" max="100" value="78">
+ <label>Intensidade da faísca</label>
+ <input id="spark" type="range" min="0" max="100" value="70">
+ <label>Resfriamento (condensador)</label>
+ <input id="cool" type="range" min="0" max="100" value="65">
+ <hr class="sep">
+ <div class="btnrow">
+ <button class="btn primary" id="start">Iniciar</button>
+ <button class="btn" id="pause">Pausar</button>
+ <button class="btn danger" id="reset">Resetar</button>
+ </div>
+ <hr class="sep">
+ <div class="meter">
+ <span><strong>Coletor</strong>: <span
+id="color">transparente</span></span>
+ <span><strong>Orgânicos (estim.)</strong>: <span
+id="yield">0</span>%</span>
+ </div>
+ <p class="small" style="margin-top:10px">
+ Interpretação rápida: mais “condições redutoras” + energia adequada
+tendem a aumentar a produção de orgânicos na versão clássica.
+ (Aqui a saída é didática; na vida real, depende de detalhes experimentais e
+análises químicas.)
+ </p>
+ <a class="btn" href="./hipoteses.html" style="margin-top:10px">Ver como isso
+se liga à hipótese heterotrófica</a>
+ </div>
+ </div>
+ </section>
+ </div>
+ <div id="toast" class="toast"></div>
+ <script type="module" src="miller.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+
+    
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width,initial-scale=1" />
+ <title>Terra Primitiva — 1ª pessoa</title>
+<link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+ <div class="topbar">
+ <div class="container" style="display:flex; align-items:center;
+justify-content:space-between; gap:16px;">
+ <div class="brand">
+ <div class="badge"><span class="dot"></span> Terra Primitiva</div>
+ <div class="small">1ª pessoa • WASD + mouse</div>
+ </div>
+ <nav class="nav">
+ <a href="./index.html">Hub</a>
+ <a href="./miller.html">Miller-Urey</a>
+ <a href="./hipoteses.html">Hipóteses</a>
+ </nav>
+ </div>
+ </div>
+ <div class="container">
+ <div class="panel">
+ <div class="meter">
+ <span><strong>Objetivo</strong>: explore e encoste nos “totens” de
+evidência.</span>
+ <span>Quando estiver pronto, vá para <a class="btn" href="./miller.html"
+style="padding:8px 10px;">Miller-Urey</a></span>
+ </div>
+ <hr class="sep">
+ <div class="small">
+ Clique dentro da cena para travar o mouse (Pointer Lock). Pressione
+<b>Esc</b> para soltar.
+ </div>
+ </div>
+ <div class="card canvasWrap" style="height:min(70vh, 640px); margin-top:14px">
+ <div class="helper">
+ <b>Controles</b>: WASD mover • Mouse olhar • Espaço subir • Shift descer •
+E encostar nos totens
+ </div>
+ <canvas id="view"></canvas>
+ </div>
+ </div>
+ <div id="toast" class="toast"></div>
+<script type="module" src="./terra.js"></script>
+</body>
+</html>

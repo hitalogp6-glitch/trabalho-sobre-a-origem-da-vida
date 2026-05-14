@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+
+    
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width,initial-scale=1" />
+ <title>Hipóteses — Origem da Vida</title>
+<link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+ <div class="topbar">
+ <div class="container" style="display:flex; align-items:center;
+justify-content:space-between; gap:16px;">
+ <div class="brand">
+ <div class="badge"><span class="dot"></span> Hipóteses</div>
+ <div class="small">comparação com evidências</div>
+ </div>
+ <nav class="nav">
+ <a href="./index.html">Hub</a>
+ <a href="./terra.html">Terra 3D</a>
+ <a href="./miller.html">Miller-Urey</a>
+ </nav>
+ </div>
+ </div>
+ <div class="container">
+ <section class="section">
+ <div class="panel">
+ <div class="meter">
+ <span><strong>Ideia</strong>: cada hipótese tenta explicar “peças” da vida:
+compartimento, energia, informação, replicação.</span>
+ </div>
+ </div>
+ </section>
+ <section class="section">
+ <h2 class="sectionTitle">Escolha uma hipótese</h2>
+ <div class="grid">
+ <button class="card module btn" data-topic="hetero">
+ <div class="pill">Heterotrófica</div>
+ <h3>Sopa primordial</h3>
+ <p>Orgânicos se formam no ambiente; protocélulas “consomem” o que já
+existia.</p>
+ </button>
+ <button class="card module btn" data-topic="auto">
+ <div class="pill">Autotrófica</div>
+ <h3>Metabolismo primeiro</h3>
+ <p>Energia geoquímica e gradientes em minerais/fontes hidrotermais.</p>
+ </button>
+ <button class="card module btn" data-topic="rna">
+ <div class="pill">Mundo do RNA</div>
+ <h3>Informação + catálise</h3>
+ <p>RNA pode guardar informação e catalisar reações (ribozimas).</p>
+ </button>
+ <button class="card module btn" data-topic="pan">
+ <div class="pill">Panspermia</div>
+ <h3>Chegada de “sementes”</h3>
+ <p>Explica distribuição/chegada; não resolve tudo sobre a origem inicial.</p>
+ </button>
+ <button class="card module btn" data-topic="peças">
+ <div class="pill">Puzzle final</div>
+ <h3>Monte um caminho</h3>
+ <p>Você escolhe uma sequência “plausível” de eventos e vê os
+trade-offs.</p>
+ </button>
+ <a class="card module" href="./miller.html">
+ <div class="pill">Evidência</div>
+ <h3>Voltar ao Miller-Urey</h3>
+ <p>Conecte o experimento à hipótese heterotrófica.</p>
+ </a>
+ </div>
+ </section>
+ <section class="section">
+ <h2 class="sectionTitle">Painel</h2>
+ <div class="twoCol">
+ <div class="panel">
+ <h3 id="title" style="margin:0 0 6px">Clique em uma hipótese</h3>
+ <div id="desc" class="small">Eu vou mostrar pontos fortes, limites e o que ela
+tenta explicar.</div>
+ <hr class="sep">
+ <div id="bullets" class="small"></div>
+ </div>
+ <div class="card canvasWrap" style="height:360px">
+ <div class="helper"><b>Visual</b>: as “peças” da vida acendem conforme a
+hipótese cobre melhor cada parte.</div>
+ <canvas id="pieces"></canvas>
+ </div>
+ </div>
+ </section>
+ <div class="footer">
+ Você pode adicionar mais hipóteses depois (ex: “mundo de lipídios”, “argilas
+catalíticas”, etc.) mantendo o mesmo formato.
+ </div>
+ </div>
+ <div id="toast" class="toast"></div>
+<script type="module" src="hipoteses.js"></script>
+</body>
+</html>
